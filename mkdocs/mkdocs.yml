@@ -1,4 +1,8 @@
-site_name: 1141 因果推論
+# mkdocs/mkdocs.yml
+
+
+site_name: "1141 mkdocs-course-template"
+site_name: 1141 mkdocs-course-template
 docs_dir: My_Notes
 
 
