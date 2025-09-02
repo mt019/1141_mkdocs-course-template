@@ -125,6 +125,7 @@ extra_javascript:
 
 ## 4. GitHub Actions：同步 notebooks 並建置與部署
 關鍵步驟：
+
 1. Checkout（含 LFS）
 2. 將 repo 根的 `./notebooks` 同步進 `mkdocs/My_Notes/notebooks`
 3. 用 `mkdocs/Dockerfile` 建映像
