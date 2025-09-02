@@ -41,7 +41,7 @@ services:
       - ./mkdocs:/docs
       - ./notebooks:/docs/My_Notes/notebooks:ro 
     ports:
-      - "127.0.0.1:11415:8000" # 修改端口
+      - "127.0.0.1:11411:8000" # 修改端口
     command: serve -a 0.0.0.0:8000
 
   jupyter:
@@ -49,15 +49,15 @@ services:
     volumes:
       - ./notebooks:/home/jovyan/work
     ports:
-      - "127.0.0.1:11416:8888"   # 本機11416 → 容器8888（Jupyter）
+      - "127.0.0.1:11412:8888"   # 本機11416 → 容器8888（Jupyter）
     command: start-notebook.sh --ServerApp.token='' --ServerApp.password=''
 ```
 
 本地啟動：
 ```bash
 docker compose up --build
-# MkDocs: http://127.0.0.1:11415
-# Jupyter: http://127.0.0.1:11416
+# MkDocs: http://127.0.0.1:11411
+# Jupyter: http://127.0.0.1:11412
 ```
 
 ---
@@ -220,8 +220,8 @@ jobs:
 
 ## 6. 工作流摘要（本機與 CI）
 - 本機：  
-  - 在 `http://127.0.0.1:11416` 編輯 `./notebooks/*.ipynb`  
-  - 即時透過 `docs` 容器在 `http://127.0.0.1:11415` 預覽
+  - 在 `http://127.0.0.1:11412` 編輯 `./notebooks/*.ipynb`  
+  - 即時透過 `docs` 容器在 `http://127.0.0.1:11411` 預覽
 - CI：  
   - push 到 `main` → Actions 同步 `./notebooks` → Build MkDocs → 部署到 Pages
 
